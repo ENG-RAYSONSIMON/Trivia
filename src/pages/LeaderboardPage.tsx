@@ -1,6 +1,8 @@
+import { motion } from "framer-motion";
 import { FaRedo, FaStar, FaTrophy } from "react-icons/fa";
 import { IoArrowBack } from "react-icons/io5";
 import { useGameStore } from "../store/gameStore";
+import { fadeInUp, scaleIn, staggerContainer } from "../utils/animations";
 
 function LeaderboardPage() {
     const player = useGameStore((state) => state.player);
@@ -19,8 +21,16 @@ function LeaderboardPage() {
                 <div className="absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-indigo-500 blur-3xl" />
             </div>
 
-            <div className="relative mx-auto max-w-5xl">
-                <div className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-xl md:p-8">
+            <motion.div
+                className="relative mx-auto max-w-5xl"
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+            >
+                <motion.div
+                    variants={scaleIn}
+                    className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-xl md:p-8"
+                >
                     <div className="mb-8 text-center">
                         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-400/10 px-4 py-2 text-sm font-medium text-amber-200">
                             <FaTrophy className="text-amber-300" />
@@ -34,7 +44,10 @@ function LeaderboardPage() {
                             Nice run. Here is your final trivia performance.
                         </p>
 
-                        <div className="mx-auto mt-8 max-w-2xl rounded-3xl border border-amber-400/20 bg-amber-400/10 p-6 shadow-lg">
+                        <motion.div
+                            variants={fadeInUp}
+                            className="mx-auto mt-8 max-w-2xl rounded-3xl border border-amber-400/20 bg-amber-400/10 p-6 shadow-lg"
+                        >
                             <div className="mb-3 flex justify-center">
                                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-400/20 text-amber-300">
                                     <FaTrophy size={28} />
@@ -50,7 +63,7 @@ function LeaderboardPage() {
                             <p className="mt-2 text-lg font-semibold text-amber-100">
                                 {finalScore} / {totalPossibleScore} points
                             </p>
-                        </div>
+                        </motion.div>
                     </div>
 
                     <div className="mb-8 rounded-2xl border border-white/10 bg-slate-900/40 p-5">
@@ -59,7 +72,9 @@ function LeaderboardPage() {
                                 <FaStar size={18} />
                             </div>
                             <div>
-                                <h2 className="text-xl font-semibold text-white">Performance Summary</h2>
+                                <h2 className="text-xl font-semibold text-white">
+                                    Performance Summary
+                                </h2>
                                 <p className="text-sm text-slate-300">
                                     Your final single-player session result
                                 </p>
@@ -116,8 +131,8 @@ function LeaderboardPage() {
                             Back to Lobby
                         </button>
                     </div>
-                </div>
-            </div>
+                </motion.div>
+            </motion.div>
         </div>
     );
 }

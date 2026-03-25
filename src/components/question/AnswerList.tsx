@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 interface AnswerListProps {
     answers: string[];
     selectedAnswer: string | null;
@@ -42,11 +44,13 @@ function AnswerList({
         <>
             <div className="space-y-3">
                 {answers.map((answer, index) => (
-                    <button
+                    <motion.button
                         key={answer}
                         type="button"
                         onClick={() => onAnswerClick(answer)}
                         disabled={isRoundLocked}
+                        whileHover={!isRoundLocked ? { scale: 1.01, y: -1 } : undefined}
+                        whileTap={!isRoundLocked ? { scale: 0.98 } : undefined}
                         className={`w-full rounded-2xl border px-4 py-4 text-left font-medium transition ${getAnswerButtonClasses(
                             answer
                         )} disabled:cursor-not-allowed`}
@@ -57,7 +61,7 @@ function AnswerList({
                             </span>
                             <span>{answer}</span>
                         </div>
-                    </button>
+                    </motion.button>
                 ))}
             </div>
 

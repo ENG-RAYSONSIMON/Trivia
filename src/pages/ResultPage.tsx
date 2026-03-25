@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import {
     FaArrowRight,
     FaCheckCircle,
@@ -6,10 +7,13 @@ import {
     FaTimesCircle,
 } from "react-icons/fa";
 import { useGameStore } from "../store/gameStore";
+import { fadeInUp, staggerContainer } from "../utils/animations";
 
 function ResultPage() {
     const questions = useGameStore((state) => state.questions);
-    const currentQuestionIndex = useGameStore((state) => state.currentQuestionIndex);
+    const currentQuestionIndex = useGameStore(
+        (state) => state.currentQuestionIndex
+    );
     const round = useGameStore((state) => state.round);
     const player = useGameStore((state) => state.player);
     const goToNextStep = useGameStore((state) => state.goToNextStep);
@@ -54,9 +58,17 @@ function ResultPage() {
                 <div className="absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-indigo-500 blur-3xl" />
             </div>
 
-            <div className="relative mx-auto max-w-5xl">
+            <motion.div
+                className="relative mx-auto max-w-5xl"
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+            >
                 <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-                    <section className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-xl md:p-8">
+                    <motion.section
+                        variants={fadeInUp}
+                        className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-xl md:p-8"
+                    >
                         <div
                             className={`mb-5 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium ${statusConfig.badgeClasses}`}
                         >
@@ -107,18 +119,21 @@ function ResultPage() {
                                 <FaArrowRight size={14} />
                             </button>
                         </div>
-                    </section>
+                    </motion.section>
 
-                    <aside className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-xl">
+                    <motion.aside
+                        variants={fadeInUp}
+                        className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-xl"
+                    >
                         <div className="mb-4 flex items-center gap-3">
                             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-300">
                                 <FaStar size={18} />
                             </div>
                             <div>
-                                <h2 className="text-xl font-semibold text-white">Score Snapshot</h2>
-                                <p className="text-sm text-slate-300">
-                                    Your progress so far
-                                </p>
+                                <h2 className="text-xl font-semibold text-white">
+                                    Score Snapshot
+                                </h2>
+                                <p className="text-sm text-slate-300">Your progress so far</p>
                             </div>
                         </div>
 
@@ -135,9 +150,9 @@ function ResultPage() {
                                 </p>
                             </div>
                         </div>
-                    </aside>
+                    </motion.aside>
                 </div>
-            </div>
+            </motion.div>
         </div>
     );
 }

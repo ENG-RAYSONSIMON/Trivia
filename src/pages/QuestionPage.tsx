@@ -1,16 +1,20 @@
 import { useCallback } from "react";
+import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
 import AnswerList from "../components/question/AnswerList";
 import QuestionHeader from "../components/question/QuestionHeader";
 import TimerBar from "../components/question/TimerBar";
 import { useTimer } from "../hooks/useTimer";
 import { useGameStore } from "../store/gameStore";
+import { fadeInUp, scaleIn } from "../utils/animations";
 
-const QUESTION_TIME_LIMIT = 20;
+const QUESTION_TIME_LIMIT = 15;
 
 function QuestionPage() {
     const questions = useGameStore((state) => state.questions);
-    const currentQuestionIndex = useGameStore((state) => state.currentQuestionIndex);
+    const currentQuestionIndex = useGameStore(
+        (state) => state.currentQuestionIndex
+    );
     const round = useGameStore((state) => state.round);
     const selectAnswer = useGameStore((state) => state.selectAnswer);
     const markTimeUp = useGameStore((state) => state.markTimeUp);
@@ -65,7 +69,12 @@ function QuestionPage() {
             </div>
 
             <div className="relative mx-auto max-w-4xl">
-                <div className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-xl md:p-8">
+                <motion.div
+                    variants={scaleIn}
+                    initial="hidden"
+                    animate="visible"
+                    className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-xl md:p-8"
+                >
                     <QuestionHeader
                         currentQuestionNumber={currentQuestionIndex + 1}
                         totalQuestions={questions.length}
@@ -79,14 +88,19 @@ function QuestionPage() {
                         isTimeUp={round.isTimeUp}
                     />
 
-                    <div className="mb-6 rounded-2xl border border-white/10 bg-slate-900/40 p-5">
+                    <motion.div
+                        variants={fadeInUp}
+                        initial="hidden"
+                        animate="visible"
+                        className="mb-6 rounded-2xl border border-white/10 bg-slate-900/40 p-5"
+                    >
                         <p className="mb-2 text-sm font-medium uppercase tracking-wide text-cyan-300">
                             Current Question
                         </p>
                         <h2 className="text-xl font-semibold leading-relaxed text-white md:text-2xl">
                             {currentQuestion.question}
                         </h2>
-                    </div>
+                    </motion.div>
 
                     <AnswerList
                         answers={currentQuestion.answers}
@@ -110,7 +124,7 @@ function QuestionPage() {
                             <FaArrowRight size={14} />
                         </button>
                     </div>
-                </div>
+                </motion.div>
             </div>
         </div>
     );

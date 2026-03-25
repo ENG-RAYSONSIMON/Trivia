@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { FaPlay, FaQuestionCircle, FaUser } from "react-icons/fa";
 import { MdQuiz } from "react-icons/md";
 import { fetchCategories, fetchQuestions } from "../api/trivia";
@@ -7,6 +8,7 @@ import SettingsPanel from "../components/lobby/SettingsPanel";
 import { useGameStore } from "../store/gameStore";
 import type { Category } from "../types/api";
 import type { GameSettings } from "../types/game";
+import { fadeInUp, staggerContainer } from "../utils/animations";
 
 function LobbyPage() {
     const player = useGameStore((state) => state.player);
@@ -85,8 +87,13 @@ function LobbyPage() {
                 <div className="absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-indigo-500 blur-3xl" />
             </div>
 
-            <div className="relative mx-auto max-w-6xl">
-                <div className="mb-10 text-center">
+            <motion.div
+                className="relative mx-auto max-w-6xl"
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+            >
+                <motion.div className="mb-10 text-center" variants={fadeInUp}>
                     <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-medium text-blue-100 backdrop-blur-md">
                         <MdQuiz className="text-cyan-300" />
                         Trivia Night Experience
@@ -97,7 +104,8 @@ function LobbyPage() {
                     </h1>
 
                     <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-                        Enter your name, customize the challenge, and test your trivia skills.
+                        Enter your name, customize the challenge, and test your trivia
+                        skills.
                     </p>
 
                     <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -108,10 +116,13 @@ function LobbyPage() {
                             {settings.amount} questions selected
                         </div>
                     </div>
-                </div>
+                </motion.div>
 
                 <div className="grid gap-6 lg:grid-cols-2">
-                    <section className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-xl">
+                    <motion.section
+                        variants={fadeInUp}
+                        className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-xl"
+                    >
                         <div className="mb-5 flex items-center gap-3">
                             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/20 text-cyan-300">
                                 <FaUser size={20} />
@@ -144,12 +155,18 @@ function LobbyPage() {
                                 </span>
                             </p>
                             <p>
-                                Mode: <span className="font-medium text-cyan-200">Single Player</span>
+                                Mode:{" "}
+                                <span className="font-medium text-cyan-200">
+                                    Single Player
+                                </span>
                             </p>
                         </div>
-                    </section>
+                    </motion.section>
 
-                    <section className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-xl">
+                    <motion.section
+                        variants={fadeInUp}
+                        className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-2xl backdrop-blur-xl"
+                    >
                         <div className="mb-5 flex items-center gap-3">
                             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-300">
                                 <FaQuestionCircle size={20} />
@@ -198,9 +215,9 @@ function LobbyPage() {
                                 </span>
                             </p>
                         </div>
-                    </section>
+                    </motion.section>
                 </div>
-            </div>
+            </motion.div>
         </div>
     );
 }
